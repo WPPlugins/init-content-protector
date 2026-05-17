@@ -7,6 +7,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "Init Content Protector"
+msgstr "Init Content Protector"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
 msgid "A lightweight plugin to protect your post content from copy, scraping, and inspection. Features include copy protection, keyword cloaking, noise injection, and full content encryption."
 msgstr "Một plugin nhẹ giúp bảo vệ nội dung bài viết của bạn khỏi bị sao chép, quét dữ liệu và kiểm tra. Các tính năng bao gồm bảo vệ sao chép, ẩn từ khóa, chèn nhiễu và mã hóa toàn bộ nội dung."
 

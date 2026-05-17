@@ -3,13 +3,13 @@
  * Plugin Name: Init Content Protector
  * Plugin URI: https://inithtml.com/plugin/init-content-protector/
  * Description: A lightweight plugin to protect your post content from copy, scraping, and inspection. Features include copy protection, keyword cloaking, noise injection, and full content encryption.
- * Version: 1.3
+ * Version: 1.3.1
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-content-protector
  * Domain Path: /languages
  * Requires at least: 5.7
- * Tested up to: 6.9
+ * Tested up to: 7.0
  * Requires PHP: 7.4
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INIT_PLUGIN_SUITE_CONTENT_PROTECTOR_VERSION',        '1.3' );
+define( 'INIT_PLUGIN_SUITE_CONTENT_PROTECTOR_VERSION',        '1.3.1' );
 define( 'INIT_PLUGIN_SUITE_CONTENT_PROTECTOR_SLUG',           'init-content-protector' );
 define( 'INIT_PLUGIN_SUITE_CONTENT_PROTECTOR_OPTION',         'init_plugin_suite_content_protector_settings' );
 define( 'INIT_PLUGIN_SUITE_CONTENT_PROTECTOR_URL',            plugin_dir_url( __FILE__ ) );
@@ -143,4 +143,16 @@ function init_plugin_suite_content_protector_enqueue_js_protect() {
             'content_selector'           => $option['content_selector'] ?? '.entry-content',
         ]
     );
+}
+
+// ==========================
+// Settings link
+// ==========================
+
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'init_plugin_suite_content_protector_add_settings_link');
+// Add a "Settings" link to the plugin row in the Plugins admin screen
+function init_plugin_suite_content_protector_add_settings_link($links) {
+    $settings_link = '<a href="' . admin_url('options-general.php?page=' . INIT_PLUGIN_SUITE_CONTENT_PROTECTOR_SLUG) . '">' . __('Settings', 'init-content-protector') . '</a>';
+    array_unshift($links, $settings_link);
+    return $links;
 }
