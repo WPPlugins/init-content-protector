@@ -1,0 +1,1 @@
+"function"==typeof DisableDevtool&&"undefined"!=typeof InitDisableDevtoolData&&DisableDevtool({url:InitDisableDevtoolData.url});
