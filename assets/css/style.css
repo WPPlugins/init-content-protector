@@ -1,1 +1,141 @@
-.imc-skeleton-line{height:1.5em;height:var(--icp-skeleton-height,1.5em);margin-bottom:20px;margin-bottom:var(--icp-skeleton-gap,20px);border-radius:5px;border-radius:var(--icp-skeleton-radius,5px);position:relative;overflow:hidden;background-color:#e1e4e8;background-color:var(--icp-skeleton-bg,#e1e4e8)}.imc-skeleton-line.short{width:40%}.imc-skeleton-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(to right,transparent,rgb(255 255 255 / .3),transparent);background:linear-gradient(to right,transparent,var(--icp-skeleton-shine,rgb(255 255 255 / .3)),transparent);animation:imc-skeleton-shimmer 1.5s infinite}@keyframes imc-skeleton-shimmer{100%{left:100%}}@media (prefers-reduced-motion:reduce){.imc-skeleton-line::after{animation:none}}.icp-protected{min-height:1px}.icp-protected .icp-payload{display:none!important}.icp-noscript,.icp-notice{margin:0 0 20px;padding:12px 16px;border-left:4px solid #d63638;border-left:4px solid var(--icp-noscript-border,#d63638);background-color:#fcf0f1;background-color:var(--icp-noscript-bg,#fcf0f1);color:#50575e;color:var(--icp-noscript-color,#50575e)}.icp-protected[data-icp-state="error"] .imc-skeleton-line{display:none}.icp-notice p{margin:0 0 10px}.icp-notice p:last-child{margin-bottom:0}.icp-retry{padding:6px 14px;border:1px solid currentColor;border-radius:4px;background:#fff0;color:inherit;font:inherit;cursor:pointer}.icp-retry:hover,.icp-retry:focus{opacity:.8}:where(.icp-scheme-dark){--icp-skeleton-bg:rgba(255, 255, 255, 0.1);--icp-skeleton-shine:rgba(255, 255, 255, 0.08);--icp-noscript-bg:rgba(214, 54, 56, 0.15);--icp-noscript-border:#f86368;--icp-noscript-color:inherit}@media (prefers-color-scheme:dark){:where(.icp-scheme-auto){--icp-skeleton-bg:rgba(255, 255, 255, 0.1);--icp-skeleton-shine:rgba(255, 255, 255, 0.08);--icp-noscript-bg:rgba(214, 54, 56, 0.15);--icp-noscript-border:#f86368;--icp-noscript-color:inherit}}:where(.uk-light) .icp-protected{--icp-skeleton-shine:rgba(255, 255, 255, 0.09)}
+/*
+ * Init Content Protector: loading skeleton and noscript notice shown in
+ * place of encrypted or lazy loaded content until it is shown.
+ *
+ * 1.11: the notice with the Retry button (.icp-notice) shares the noscript
+ * colors, so the same custom properties and color schemes apply to it.
+ *
+ * 1.10: every color is a CSS custom property, so a theme can restyle the
+ * skeleton (for example for a dark mode) without fighting the selectors
+ * below. Set the properties on the wrapper:
+ *
+ *   html.dark .icp-protected {
+ *       --icp-skeleton-bg: #2b2f36;
+ *       --icp-skeleton-shine: rgba(255, 255, 255, 0.06);
+ *   }
+ *
+ * Properties: --icp-skeleton-bg, --icp-skeleton-shine, --icp-skeleton-radius,
+ * --icp-skeleton-height, --icp-skeleton-gap, --icp-noscript-bg,
+ * --icp-noscript-border, --icp-noscript-color.
+ *
+ * The built-in color schemes (Settings → "Loading Skeleton Color Scheme", or
+ * the init_plugin_suite_content_protector_skeleton_scheme filter) add the
+ * class icp-scheme-dark or icp-scheme-auto to the wrapper. Their rules use
+ * :where() so they carry no specificity: any theme rule that targets
+ * .icp-protected wins over them.
+ */
+
+.imc-skeleton-line {
+    height: 1.5em;
+    height: var(--icp-skeleton-height, 1.5em);
+    margin-bottom: 20px;
+    margin-bottom: var(--icp-skeleton-gap, 20px);
+    border-radius: 5px;
+    border-radius: var(--icp-skeleton-radius, 5px);
+    position: relative;
+    overflow: hidden;
+    background-color: #e1e4e8;
+    background-color: var(--icp-skeleton-bg, #e1e4e8);
+}
+
+.imc-skeleton-line.short {
+    width: 40%;
+}
+
+.imc-skeleton-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+    background: linear-gradient(to right, transparent, var(--icp-skeleton-shine, rgba(255, 255, 255, 0.3)), transparent);
+    animation: imc-skeleton-shimmer 1.5s infinite;
+}
+
+@keyframes imc-skeleton-shimmer {
+    100% {
+        left: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .imc-skeleton-line::after {
+        animation: none;
+    }
+}
+
+/* Encrypted content wrapper (1.7). Replaced by the decrypted content. */
+.icp-protected {
+    min-height: 1px;
+}
+
+.icp-protected .icp-payload {
+    display: none !important;
+}
+
+.icp-noscript,
+.icp-notice {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-left: 4px solid #d63638;
+    border-left: 4px solid var(--icp-noscript-border, #d63638);
+    background-color: #fcf0f1;
+    background-color: var(--icp-noscript-bg, #fcf0f1);
+    color: #50575e;
+    color: var(--icp-noscript-color, #50575e);
+}
+
+/* Failed or withheld content (1.11): no endless shimmer, just the notice. */
+.icp-protected[data-icp-state="error"] .imc-skeleton-line {
+    display: none;
+}
+
+.icp-notice p {
+    margin: 0 0 10px;
+}
+
+.icp-notice p:last-child {
+    margin-bottom: 0;
+}
+
+.icp-retry {
+    padding: 6px 14px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.icp-retry:hover,
+.icp-retry:focus {
+    opacity: 0.8;
+}
+
+/* Dark scheme. Translucent white works on any dark background. */
+:where(.icp-scheme-dark) {
+    --icp-skeleton-bg: rgba(255, 255, 255, 0.1);
+    --icp-skeleton-shine: rgba(255, 255, 255, 0.08);
+    --icp-noscript-bg: rgba(214, 54, 56, 0.15);
+    --icp-noscript-border: #f86368;
+    --icp-noscript-color: inherit;
+}
+
+/* Auto scheme: follows the visitor's system setting. */
+@media (prefers-color-scheme: dark) {
+    :where(.icp-scheme-auto) {
+        --icp-skeleton-bg: rgba(255, 255, 255, 0.1);
+        --icp-skeleton-shine: rgba(255, 255, 255, 0.08);
+        --icp-noscript-bg: rgba(214, 54, 56, 0.15);
+        --icp-noscript-border: #f86368;
+        --icp-noscript-color: inherit;
+    }
+}
+
+/* UIkit light-on-dark sections (kept from earlier versions). */
+:where(.uk-light) .icp-protected {
+    --icp-skeleton-shine: rgba(255, 255, 255, 0.09);
+}
